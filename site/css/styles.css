@@ -228,6 +228,12 @@ main:focus, section:focus { outline: none; }
 }
 .btn--dark:hover { background: var(--wine-800); }
 
+.btn--cream {
+  background: var(--cream-50);
+  color: var(--wine-950);
+}
+.btn--cream:hover { background: var(--peach-300); }
+
 /* ---------- Cabeçalho ---------- */
 .site-header {
   position: sticky;
@@ -638,8 +644,6 @@ main:focus, section:focus { outline: none; }
 }
 .store-list .link-inline { font-size: var(--step-1); }
 
-.store__actions { margin-top: var(--space-8); }
-
 .social-list {
   margin-top: var(--space-6);
   display: flex;
@@ -663,65 +667,58 @@ main:focus, section:focus { outline: none; }
 }
 .social-link:hover { border-color: var(--wine-900); background: var(--cream-100); }
 
-/* Representação de mapa (não é mapa real) */
+/* Mapa ilustrativo editorial (não é mapa real; ação de rota junto à localização) */
 .store__map {
-  position: relative;
-  min-height: 18rem;
   border-radius: var(--radius-lg);
-  background:
-    linear-gradient(135deg, transparent 46%, rgba(255, 249, 243, 0.85) 46% 52%, transparent 52%),
-    linear-gradient(52deg, transparent 58%, rgba(255, 249, 243, 0.65) 58% 62%, transparent 62%),
-    linear-gradient(160deg, var(--peach-300), var(--rose-300));
-  overflow: hidden;
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--space-1);
-}
-.store__map::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(91, 27, 39, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(91, 27, 39, 0.08) 1px, transparent 1px);
-  background-size: 2.5rem 2.5rem;
-}
-.map__pin {
-  position: absolute;
-  top: 38%;
-  left: 52%;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50% 50% 50% 0;
-  background: var(--wine-900);
-  transform: rotate(-45deg);
-  box-shadow: 0 8px 16px -6px rgba(53, 7, 15, 0.45);
-}
-.map__pin::after {
-  content: "";
-  position: absolute;
-  inset: 0.45rem;
-  border-radius: 50%;
+  border: 1px solid var(--cream-200);
   background: var(--cream-50);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
 }
-.map__street {
+.map-art {
   position: relative;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 700;
-  font-size: var(--step-2);
-  line-height: 1.15;
+  aspect-ratio: 4 / 3;
+  background: var(--cream-100);
+}
+.map-art__svg {
+  width: 100%;
+  height: 100%;
+}
+.map-art__badge {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--cream-50);
   color: var(--wine-950);
+  border: 1px solid var(--cream-200);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
-.map__city {
-  position: relative;
+.map-card__foot {
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background: var(--wine-950);
+  color: var(--cream-50);
+}
+.map-card__label {
   font-size: var(--step--1);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--wine-800);
+  color: var(--peach-300);
+}
+.map-card__address {
+  margin-top: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.3;
 }
 
 /* ---------- Rodapé ---------- */
@@ -819,12 +816,16 @@ main:focus, section:focus { outline: none; }
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: var(--space-12);
   }
-  .store__map { min-height: 100%; position: sticky; top: calc(var(--sticky-header-h) + 2rem); }
+
 
   .site-footer__grid { grid-template-columns: 1.3fr 1fr 1fr; align-items: start; }
 }
 
 /* Desktop: 1024px+ */
+@media (min-width: 48rem) and (min-height: 50rem) {
+  .store__map { position: sticky; top: calc(var(--sticky-header-h) + 2rem); }
+}
+
 @media (min-width: 64rem) {
   :root { --header-h: 5rem; }
 
@@ -849,6 +850,7 @@ main:focus, section:focus { outline: none; }
   :root { --gutter: 1.1rem; }
   .btn--header .icon { display: none; }
   .hero__actions .btn { width: 100%; }
+  .map-card__foot .btn { width: 100%; }
   .slot { aspect-ratio: 5 / 4; }
 }
 
