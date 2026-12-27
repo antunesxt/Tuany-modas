@@ -1,0 +1,12 @@
+# Tuany Modas — prévia estática (sem build)
+# Netlify: publica apenas a pasta "site"; relatório e scripts locais não vão ao ar.
+
+[build]
+  publish = "site"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
